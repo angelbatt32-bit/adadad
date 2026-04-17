@@ -1,0 +1,920 @@
+/* Evitar margenes extras */
+body, html, p {
+  margin: 0; 
+  padding: 0;
+  
+}
+
+
+.img-head {
+  width: 100%;  /* el ancho visible */
+  height: 250px;       /* la altura visible */
+  overflow: hidden;    /* Evita que sobresalga la altura restante */
+  position: relative;
+}
+
+/* mantiene la imagen centrada */
+.img-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* centra la imagen vertical y horizontalmente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* mantiene el archo y la altura */
+.img-container img {
+  min-width: 100%;     /* Asegura ancho completo */
+  min-height: 100%;    /* Asegura altura completa */
+  width: auto;
+  height: auto;
+  object-fit: cover;   /* Recorta la imagen para que "cubra" el área sin estirarse */
+  display: block;
+}
+
+
+
+
+
+
+.navbar {
+  display: flex;
+  align-items: center;
+  background-color: #15151e; /* Rojo F1 */
+  height: 60px;
+  padding: 0 5%;
+  position: relative; /* Importante para el despliegue */
+}
+
+
+
+/* link del logo */
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  height: 100%;
+  margin-right: 40px; /* Espacio entre logo y menú */
+}
+
+/* Estilos para la imagen del logo */
+.logo-img {
+  height: 185px; /* Ajusta la altura según tu imagen */
+  width: auto;  /* Mantiene la proporción */
+  display: block;
+  transition: opacity 0.3s ease; /* Efecto suave al pasar el mouse */
+}
+
+/* Efecto visual al pasar el ratón por el logo */
+.logo-link:hover .logo-img {
+  opacity: 0.8;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  height: 100%;
+}
+
+.nav-links li {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 0 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.nav-links li:hover {
+  background-color: #a60d0d;
+}
+
+
+/* Estilo para el link activo o cuando el menú está abierto */
+.has-submenu:hover > a {
+  background-color: #15151e; /* Fondo oscuro al abrir */
+}
+
+.calendario{
+  background-color: #a60d0d;  
+}
+/* mantiene los estilos anteriores del nav bar */
+
+.megamenu {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  background-color: #15151e;
+  color: white;
+  padding: 30px 8%;
+  display: none;
+  z-index: 1000;
+  border-top: 1px solid #333;
+}
+
+.has-submenu:hover .megamenu {
+  display: block;
+}
+
+.menu-content {
+  display: flex;
+  justify-content: space-between;
+}
+
+.column h3 {
+  font-size: 0.75rem;
+  color: #ffffff;
+  margin-bottom: 25px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Rejilla de 5 columnas para la temporada principal */
+.grid-countries {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px 30px;
+}
+/* Contenedor de cada país */
+.item a {
+  display: flex;
+  align-items: center; /* Centra verticalmente la bandera y el texto */
+  text-decoration: none;
+  color: white;
+  padding: 5px 0;
+  transition: color 0.2s;
+  /* Controla la distancia exacta entre bandera y texto aquí: */
+  gap: 12px; 
+}
+
+/* Contenedor fijo para la bandera (esto evita que el texto se mueva) */
+.flag-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;  /* Ancho fijo para todas las banderas */
+  height: 25px; /* Altura fija */
+  overflow: hidden;
+  border-radius: 2px; /* Opcional: bordes un poco redondeados como en la F1 */
+}
+
+.flag-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Hace que la imagen llene el espacio sin deformarse */
+}
+
+/* El nombre del país */
+.country-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap; /* Evita que el nombre se parta en dos líneas */
+}
+
+/* Efecto hover */
+.item a:hover {
+  color: #e10600;
+}
+
+/* Ajuste de la cuadrícula para que no se amontonen */
+.grid-countries {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
+  gap: 15px 30px; /* Espacio entre filas y columnas */
+  align-items: center;
+}
+
+
+.info {
+     max-width: 1100px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #1a1a24; /* Un gris un poco más claro que el fondo para dar profundidad */
+    border-radius: 20px;
+    color: white;
+    font-family: sans-serif;
+    font-size: 1.5rem;
+    display: flex;
+    flex-direction: column; /* Alinea los elementos uno debajo de otro */
+    align-items: center;    /* Centra todo horizontalmente */
+    text-align: center;     /* Asegura que el texto también esté centrado */
+    padding: 50px;
+    border-left: #e10600 15px solid;
+    border-right: #e10600 15px solid;
+}
+
+.info .btn-f1{
+    background-color: #e10600;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 30px;
+}
+
+/* Estilos Generales para la sección de Tickets */
+.ticket-info {
+    text-align: center;
+    padding: 60px 20px;
+    background: #0b0b10;
+    color: white;
+   font-family: sans-serif;
+}
+
+.ticket-info h1 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-family: sans-serif;
+}
+
+
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Fondo muy oscuro para resaltar la ventana */
+    overflow: auto;
+}
+
+/* Ventana de Formulario */
+.modal-content {
+    background-color: #15151e;
+    margin: 5% auto;
+    padding: 30px;
+    border: 1px solid #333;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 0 30px rgba(225, 6, 0, 0.2); /* Brillo rojo suave */
+    position: relative;
+}
+
+/* Botón de Cerrar (X) */
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    color: #888;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: sans-serif;
+}
+
+.close:hover {
+    color: #e10600;
+}
+
+/* Estilo de los textos y etiquetas */
+label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: bold;
+    color: #ccc;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-family: sans-serif;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    background: #252530;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: sans-serif;
+}
+
+/* Contenedor VIP */
+.vip-container {
+    background: #1f1f2a;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e10600;
+}
+
+.vip-container input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* Sección de Precio */
+.precio-contenedor {
+    text-align: center;
+    margin: 25px 0;
+    padding: 20px;
+    background: #000;
+    border-radius: 10px;
+    font-family: sans-serif;
+}
+
+.precio-contenedor span {
+    display: block;
+    font-size: 1.8rem;
+    color: #888;
+    font-family: sans-serif;
+}
+
+.precio-contenedor .monto {
+    font-size: 2rem;
+    color: #e10600;
+    font-weight: bold;
+    font-family: sans-serif;
+}
+
+.btn-f1, .btn-confirmar {
+    background-color: #e10600;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: sans-serif;
+}
+
+.btn-f1:hover, .btn-confirmar:hover {
+    background-color: #ff1e15;
+    transform: scale(1.02);
+}
+
+/* El Ticket Final (Diseño de recibo) */
+.ticket-recibo {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+.ticket-header {
+    font-weight: bold;
+    font-size: 1.5rem;
+    border-bottom: 2px dashed black;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+}
+
+#detalleTicket {
+    text-align: left;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.barcode {
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+    margin: 15px 0;
+}
+
+.gracias {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.modal-content .carrera{
+    font-family: sans-serif;
+}
+
+.modal-content h2{
+    font-family: sans-serif;
+}
+
+
+/* espacio */
+/* espacio */
+/* espacio */
+
+
+
+
+
+.gp .bahrein {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #D3281B; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.bahrein{
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.bahrein .imagen-destacada {
+    flex: 1;
+}
+
+.bahrein .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #11110E;
+    height: auto;
+}
+
+.bahrein .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.bahrein .fact-card {
+    background: #F7F7F7;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #8C0E1D; 
+    transition: transform 0.3s;
+}
+
+.bahrein .fact-card:hover {
+    background: #ffb8c3;
+}
+
+.bahrein .fact-card h4 {
+    margin: 0px 5px ;
+    color: #D3281B;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+}
+
+.bahrein .fact-card li {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #D3281B;
+}
+
+.bahrein .icon {
+    font-size: 1.30rem;
+}
+
+/* espacio */
+
+
+.gp .barcelona {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #CD120E; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.barcelona{
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.barcelona .imagen-destacada {
+    flex: 1;
+}
+
+.barcelona .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #F7D008;
+    height: auto;
+}
+
+.barcelona .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.barcelona .fact-card {
+    background: #F7D008;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #F7F7F7; 
+    transition: transform 0.3s;
+}
+
+.barcelona .fact-card:hover {
+    background: #cecdcd;
+}
+
+.barcelona .fact-card h4 {
+    margin: 0px 5px ;
+    color: #CD120E;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+}
+
+.barcelona .fact-card li {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #CD120E;
+}
+.barcelona .icon {
+    font-size: 1.30rem;
+}
+
+/* espacio */
+
+.gp .pb {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #A91B27; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.pb{
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.pb .imagen-destacada {
+    flex: 1;
+}
+
+.pb .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #F7F7F7;
+    height: auto;
+}
+
+.pb .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.pb .fact-card {
+    background: #F7F7F7;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #204487; 
+    transition: transform 0.3s;
+}
+
+.pb .fact-card:hover {
+    background: #788091;
+}
+
+.pb .fact-card h4 {
+    margin: 0px 5px ;
+    color: #A91B27;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+}
+
+.pb .fact-card li {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #A91B27;
+}
+.pb .icon {
+    font-size: 1.30rem;
+}
+
+/* espacio */
+
+.gp .au {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #CA2125; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.au{
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.au .imagen-destacada {
+    flex: 1;
+}
+
+.au .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #DCDADB;
+    height: auto;
+}
+
+.au .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.au .fact-card {
+    background: #DCDADB;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #242221; 
+    transition: transform 0.3s;
+}
+
+.au .fact-card:hover {
+    background: #878786;
+}
+
+.au .fact-card h4 {
+    margin: 0px 5px ;
+    color: #CA2125;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+}
+
+.au .fact-card li {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #CA2125;
+}
+.au .icon {
+    font-size: 1.30rem;
+}
+
+/* espacio */
+
+
+.gp .austin {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #001F58; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.austin{
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.austin .imagen-destacada {
+    flex: 1;
+}
+
+.austin .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #B90A2E;
+    height: auto;
+}
+
+.austin .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.austin .fact-card {
+    background: #B90A2E;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #F7F7F7; 
+    transition: transform 0.3s;
+}
+
+.austin .fact-card:hover {
+    background: #c8c6c6;
+}
+
+.austin .fact-card h4 {
+    margin: 0px 5px ;
+    color: #001F58;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+}
+
+.austin .fact-card li {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #001F58;
+}
+.austin .icon {
+    font-size: 1.30rem;
+}
+
+/* espacio */
+
+.gp .as {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #00512E; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.as {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.as .imagen-destacada {
+    flex: 1;
+}
+
+.as .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #F4F5F5;
+    height: auto;
+}
+
+.as .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.as .fact-card {
+    background: #F4F5F5;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #015C3B; 
+    transition: transform 0.3s;
+}
+
+.as .fact-card:hover {
+    background: #97a9a2;
+}
+
+.as .fact-card h4 {
+    margin: 0px 5px ;
+    color: #00512E;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+}
+
+.as .fact-card li {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #00512E;
+}
+.as .icon {
+    font-size: 1.30rem;
+}
+
+/* espacio */
+
+.gp .ad {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #00803B; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.ad {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.ad .imagen-destacada {
+    flex: 1;
+}
+
+.ad .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #C20F2D;
+    height: auto;
+}
+
+.ad .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.ad .fact-card {
+    background: #C20F2D;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #000000; 
+    transition: transform 0.3s;
+}
+
+.ad .fact-card:hover {
+    background: #F7F7F7;
+}
+
+.ad .fact-card h4 {
+    margin: 0px 5px ;
+    color: #00803B;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+}
+
+.ad .fact-card li {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #00803B;
+}
+.ad .icon {
+    font-size: 1.30rem;
+}
+
+/* espacio */
+
+@media (max-width: 768px)
+
+    /* 1. Ajustamos los títulos para que no sean gigantes */
+    {.ticket-info h1 {
+        font-size: 1.8rem;
+    }
+
+    /* 2. El Modal (la ventana) debe ocupar casi toda la pantalla */
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 20px;
+    }
+
+    /* 3. El Ticket de compra (recibo) */
+    .ticket-recibo {
+        padding: 15px;
+        font-size: 0.9rem; /* Letra un poco más pequeña */
+    }
+
+    .monto {
+        font-size: 1.8rem !important; /* Que el precio no rompa el diseño */
+    }
+
+    /* 4. Inputs y Botones */
+    select, .btn-f1, .btn-confirmar {
+        padding: 15px; /* Más fáciles de tocar con el dedo */
+        font-size: 1rem;
+    }
+}

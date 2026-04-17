@@ -1,0 +1,419 @@
+/* Evitar margenes extras */
+body, html, p {
+  margin: 0; 
+  padding: 0;
+  color: white;
+}
+
+
+
+
+
+.img-head {
+  width: 100%;  /* el ancho visible */
+  height: 250px;       /* la altura visible */
+  overflow: hidden;    /* Evita que sobresalga la altura restante */
+  position: relative;
+}
+
+/* mantiene la imagen centrada */
+.img-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* centra la imagen vertical y horizontalmente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* mantiene el archo y la altura */
+.img-container img {
+  min-width: 100%;     /* Asegura ancho completo */
+  min-height: 100%;    /* Asegura altura completa */
+  width: auto;
+  height: auto;
+  object-fit: cover;   /* Recorta la imagen para que "cubra" el área sin estirarse */
+  display: block;
+}
+
+
+
+
+
+/* Estilos de la barra de navegacion*/
+.navbar {
+  display: flex;
+  align-items: center;
+  background-color: #15151e; /* Rojo F1 */
+  height: 60px;
+  padding: 0 5%;
+  position: relative; /* Importante para el despliegue */
+}
+
+/* link del logo */
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  height: 100%;
+  margin-right: 40px; /* Espacio entre logo y menú */
+}
+
+/* Estilos para la imagen del logo */
+.logo-img {
+  height: 55px; /* Ajusta la altura según tu imagen */
+  width: auto;  /* Mantiene la proporción */
+  display: block;
+  transition: opacity 0.3s ease; /* Efecto suave al pasar el mouse */
+}
+
+/* Efecto visual al pasar el ratón por el logo */
+.logo-link:hover .logo-img {
+  opacity: 0.8;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  height: 100%;
+}
+
+.nav-links li {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 0 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.nav-links li:hover {
+  background-color: #a60d0d;
+}
+
+
+/* Estilo para el link activo o cuando el menú está abierto */
+.has-submenu:hover > a {
+  background-color: #15151e; /* Fondo oscuro al abrir */
+}
+
+.calendario{
+  background-color: #a60d0d;  
+}
+/* mantiene los estilos anteriores del nav bar */
+
+.megamenu {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  background-color: #15151e;
+  color: white;
+  padding: 30px 8%;
+  display: none;
+  z-index: 1000;
+  border-top: 1px solid #333;
+}
+
+.has-submenu:hover .megamenu {
+  display: block;
+}
+
+.menu-content {
+  display: flex;
+  justify-content: space-between;
+}
+
+.column h3 {
+  font-size: 0.75rem;
+  color: #ffffff;
+  margin-bottom: 25px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Rejilla de 5 columnas para la temporada principal */
+.grid-countries {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px 30px;
+}
+/* Contenedor de cada país */
+.item a {
+  display: flex;
+  align-items: center; /* Centra verticalmente la bandera y el texto */
+  text-decoration: none;
+  color: white;
+  padding: 5px 0;
+  transition: color 0.2s;
+  /* Controla la distancia exacta entre bandera y texto aquí: */
+  gap: 12px; 
+}
+
+/* Contenedor fijo para la bandera (esto evita que el texto se mueva) */
+.flag-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;  /* Ancho fijo para todas las banderas */
+  height: 25px; /* Altura fija */
+  overflow: hidden;
+  border-radius: 2px; /* Opcional: bordes un poco redondeados como en la F1 */
+}
+
+.flag-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Hace que la imagen llene el espacio sin deformarse */
+}
+
+/* El nombre del país */
+.country-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap; /* Evita que el nombre se parta en dos líneas */
+}
+
+/* Efecto hover */
+.item a:hover {
+  color: #e10600;
+}
+
+/* Ajuste de la cuadrícula para que no se amontonen */
+.grid-countries {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
+  gap: 15px 30px; /* Espacio entre filas y columnas */
+  align-items: center;
+}
+
+
+
+
+.img-circuit {
+  display: flex;          /* Se alinea horizontalmente con el texto */
+  align-items: left;    /* Centra verticalmente la imagen y el texto */
+  justify-content: left; /* Centra todo el bloque en la pantalla */
+  gap: auto;              /* Espacio de separación entre la imagen y el texto */
+  padding: 20px; /* Espaciado */
+}
+
+/* Ajuste para la imagen */
+.img-circuit img {
+  max-width: 50%;         /* Evita que la imagen sea demasiado grande */
+  height: auto;           /* Mantiene la proporción */
+}
+
+/* Ajuste de texto */
+.fact-circuit {
+  flex: 1;                /* Permite que el texto tome el espacio restante */
+  color: #ffffff;           /* Para que resalte sobre el fondo oscuro */
+}
+
+.fact-circuit ul{
+ 
+  text-align: justify;
+  padding: 0 5%;
+  margin: 1 5%;
+  font-size: 1.2rem;
+  font-weight: bold;
+  font-family: sans-serif;
+}
+.fact-circuit {
+
+  text-align: justify;
+  margin: 0 5%;
+  font-size: 1.2rem;
+  font-weight: bold;
+  font-family: sans-serif;
+}
+
+.img-podium{
+  display: block;
+  display: flex;
+  max-width: 150%;
+  gap: auto;
+  padding: auto;
+  height: auto;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+
+
+
+.tabla-clasificacion {
+  padding: 20px;
+  background-color: #1e1e2b; 
+  border-radius: 10px;
+  margin: 20px auto;
+  max-width: 800px;
+}
+
+.result-circuit {
+  color: #ffffff;
+  text-align: center;
+  font-weight: bold;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-family: sans-serif;
+  
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse; /* Elimina espacios entre celdas */
+  color: #ffffff;
+  font-family: sans-serif;
+}
+
+th {
+  text-align: left;
+  border-bottom: 5px solid #e10600; 
+  padding: 12px;
+  text-transform: uppercase; /* Mayusculas*/
+  font-size: 0.9rem;
+  color: #949498;
+  border-radius: 5px solid #e10600;
+  border-left: 5px solid #e10600;
+  border-right: 5px solid #e10600;
+  
+  
+}
+
+td {
+  padding: 15px 12px;
+  border-radius: 5px solid #e10600;
+  border-left: 5px solid #e10600;
+  border-right: 5px solid #e10600;
+}
+
+/* Resaltar la fila al pasar el mouse */
+tr:hover {
+  background-color: #ffffff1a;
+  cursor: default;
+}
+
+
+
+
+
+
+
+
+.historica{
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #1a1a24; /* Un gris un poco más claro que el fondo para dar profundidad */
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.titulo-his {
+    text-align: center;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    border-bottom: 5px solid #e10600;
+    margin: 0 auto 30px;
+    padding-bottom: 5px;
+}
+
+.intro{
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: #ccc;
+}
+
+.contenido {
+    display: flex;
+    gap: 40px;
+}
+
+.imagen-destacada {
+    flex: 2;
+}
+
+.imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #00000080;
+    height: auto;
+}
+
+.fact-img {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.fact-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fact-card {
+    background: #252530;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #e10600; 
+    transition: transform 0.3s;
+}
+
+.fact-card:hover {
+    background: #2d2d3a;
+}
+
+.fact-card h4 {
+    margin: 0px 5px ;
+    color: #e10600;
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+.fact-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #ddd;
+}
+
+.icon {
+    font-size: 1.5rem;
+}
+
+.card-contact{
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #1a1a24; /* Un gris un poco más claro que el fondo para dar profundidad */
+    border-radius: 15px;
+    border-left: 10px solid #e10600;
+    border-right: 10px solid #e10600 ;
+    border-bottom: 5px solid #e10600;
+    color: #ffffff;
+    font-family: sans-serif;
+    text-align: center;
+   
+}
+
+.card-contact a{
+  text-decoration: none;
+  color: #e10600;
+}

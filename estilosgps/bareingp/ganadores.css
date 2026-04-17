@@ -1,0 +1,447 @@
+body, html, p {
+  margin: 0; 
+  padding: 0;
+  color: white;
+}
+
+
+
+
+.img-head {
+  width: 100%;  /* el ancho visible */
+  height: 250px;       /* la altura visible */
+  overflow: hidden;    /* Evita que sobresalga la altura restante */
+  position: relative;
+}
+
+/* mantiene la imagen centrada */
+.img-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* centra la imagen vertical y horizontalmente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* mantiene el archo y la altura */
+.img-container img {
+  min-width: 100%;     /* Asegura ancho completo */
+  min-height: 100%;    /* Asegura altura completa */
+  width: auto;
+  height: auto;
+  object-fit: cover;   /* Recorta la imagen para que "cubra" el área sin estirarse */
+  display: block;
+}
+
+
+
+
+
+/* Estilos de la barra de navegacion*/
+.navbar {
+  display: flex;
+  align-items: center;
+  background-color: #15151e; /* Rojo F1 */
+  height: 60px;
+  padding: 0 5%;
+  position: relative; /* Importante para el despliegue */
+}
+
+/* link del logo */
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  height: 100%;
+  margin-right: 40px; /* Espacio entre logo y menú */
+}
+
+/* Estilos para la imagen del logo */
+.logo-img {
+  height: 55px; /* Ajusta la altura según tu imagen */
+  width: auto;  /* Mantiene la proporción */
+  display: block;
+  transition: opacity 0.3s ease; /* Efecto suave al pasar el mouse */
+}
+
+/* Efecto visual al pasar el ratón por el logo */
+.logo-link:hover .logo-img {
+  opacity: 0.8;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  height: 100%;
+}
+
+.nav-links li {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 0 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.nav-links li:hover{
+    background-color: #a60d0d;
+}
+
+.winners .hamilton{
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #0C1625; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+
+.hamilton {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.imagen-destacada {
+    flex: 2;
+}
+
+.imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #00000080;
+    height: auto;
+}
+
+.fact-img {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.fact-list {
+    flex: 1.5;
+    display: flex;
+    flex-direction:column;
+    gap: 20px;
+}
+
+.fact-card {
+    background: #f0f3f61b;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #1E0258; 
+    transition: transform 0.3s;
+}
+
+.fact-card:hover {
+    background: #3b334dfa;
+}
+
+.fact-card h4 {
+    margin: 0px 5px ;
+    color: #1E0258;
+    text-transform: uppercase;
+    font-size: 2rem;
+}
+
+.fact-card p {
+    margin: 0;
+    font-size: 1.50rem;
+    line-height: 1.4;
+    color: #ddd;
+}
+
+.icon {
+    font-size: 1.5rem;
+}
+
+
+/* espacio */
+
+.winners .vettel {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #C21507; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.vettel {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.vettel .imagen-destacada {
+    flex: 2;
+}
+
+.vettel .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #c213076c;
+    height: auto;
+}
+
+.vettel .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.vettel .fact-card {
+    background: #dbd9d658;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #EFF711; 
+    transition: transform 0.3s;
+}
+
+.vettel .fact-card:hover {
+    background: #eff7113e;
+}
+
+.vettel .fact-card h4 {
+    margin: 0px 5px ;
+    color: #EFF711;
+    text-transform: uppercase;
+    font-size: 2rem;
+}
+
+.fact-card p {
+    margin: 0;
+    font-size: 1.50rem;
+    line-height: 1.4;
+    color: #ddd;
+}
+
+.icon {
+    font-size: 1.5rem;
+}
+
+
+/*espacio*/
+
+
+
+.winners .alonso {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #C21507; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.alonso {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.alonso .imagen-destacada {
+    flex: 2;
+}
+
+.alonso .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #c213076c;
+    height: auto;
+}
+
+.alonso .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.alonso .fact-card {
+    background: #dbd9d658;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #59B0DB; 
+    transition: transform 0.3s;
+}
+
+.alonso .fact-card:hover {
+    background: #59b0db4f;
+}
+
+.alonso .fact-card h4 {
+    margin: 0px 5px ;
+    color: #59B0DB;
+    text-transform: uppercase;
+    font-size: 2rem;
+}
+
+.fact-card p {
+    margin: 0;
+    font-size: 1.50rem;
+    line-height: 1.4;
+    color: #ddd;
+}
+
+.icon {
+    font-size: 2rem;
+}
+
+
+/*espacio*/
+
+
+.winners .cuartos {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #000004; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.cuartos {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.cuartos .imagen-destacada {
+    flex: 2;
+}
+
+.cuartos .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #e583048d;
+    height: auto;
+}
+
+.cuartos .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.cuartos .fact-card {
+    background: #1E36BE;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #C0BDC6; 
+    transition: transform 0.3s;
+}
+
+.cuartos .fact-card:hover {
+    background: #c0bdc655;
+}
+
+.cuartos .fact-card h4 {
+    margin: 0px 5px ;
+    color: #C0BDC6;
+    text-transform: uppercase;
+    font-size: 2rem;
+}
+
+.fact-card p {
+    margin: 0;
+    font-size: 1.50rem;
+    line-height: 1.4;
+    color: #ddd;
+}
+
+.icon {
+    font-size: 2rem;
+}
+
+/*espacio*/
+
+.winners .quintos {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #EB5E03; 
+    border-radius: 15px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.quintos {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.quintos .imagen-destacada {
+    flex: 2;
+}
+
+.quintos .imagen-destacada img {
+    width: 100%;
+    box-shadow: 0 10px 30px #11110E;
+    height: auto;
+}
+
+.quintos .fact-img {
+    font-size: 0.8rem;
+    color: #d5d2d2;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.quintos .fact-card {
+    background: #FF0101;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #DDFB67; 
+    transition: transform 0.3s;
+}
+
+.quintos .fact-card:hover {
+    background: #a2ba4355;
+}
+
+.quintos .fact-card h4 {
+    margin: 0px 5px ;
+    color: #DDFB67;
+    text-transform: uppercase;
+    font-size: 2rem;
+}
+
+.fact-card p {
+    margin: 0;
+    font-size: 1.50rem;
+    line-height: 1.4;
+    color: #ddd;
+}
+
+.icon {
+    font-size: 2rem;
+}
